@@ -6,6 +6,8 @@ compilers:
     # These are slowly replacing the ones in admin-daily-builds.sh
     - { image: clang, name: llvm, args: llvm-trunk }
     - { image: gcc, name: gcc }
+    - { image: clang, name: clang_main_event, args: main-event-trunk, install: clang main-event-trunk, repos: ["https://github.com/chardan/llvm-main-event/tree/the-main-event"] }
+    - { image: gcc, name: gcc_main_event, args: main-event-trunk, install: gcc main-event-trunk, repos: ["https://github.com/chardan/gcc-main-event/tree/the-main-event"] }
     - { image: gcc, name: gcc_contracts, args: lock3-contracts-trunk, repos: ["https://github.com/lock3/gcc/tree/contracts"] }
     - { image: gcc, name: gcc_contracts_labels, args: lock3-contracts-labels-trunk, repos: ["https://github.com/lock3/gcc/tree/contract-labels"] }
     - { image: gcc, name: gcc_contracts_nonattr, args: contracts-nonattr-trunk, repos: ["https://github.com/villevoutilainen/gcc/tree/contracts-nonattr"] }
