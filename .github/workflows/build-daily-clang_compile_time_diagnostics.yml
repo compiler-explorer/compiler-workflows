@@ -1,5 +1,5 @@
 ### DO NOT EDIT - created by a script ###
-name: clang_p3679 via clang p3679-trunk
+name: clang_compile_time_diagnostics via clang compile-time-diagnostics-trunk
 
 on:
   schedule:
@@ -22,7 +22,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          REPOS='["https://github.com/mpusz/llvm-project/tree/feature/sfinae-constexpr-exceptions"]'
+          REPOS='["https://github.com/mpusz/llvm-project/tree/feature/compile-time-diagnostics"]'
           STALE_DAYS=7
 
           SINCE_DATE=$(date -d "${STALE_DAYS} days ago" --iso-8601=seconds)
@@ -81,9 +81,9 @@ jobs:
         uses: ./.github/actions/daily-build
         with:
           image: clang
-          name: clang_p3679
+          name: clang_compile_time_diagnostics
           command: build.sh
-          args: p3679-trunk
+          args: compile-time-diagnostics-trunk
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 
@@ -92,6 +92,6 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.install && needs.daily-build.outputs.status == 'OK' }}
     uses: ./.github/workflows/install-compilers.yml
     with:
-      compilers: "clang p3679-trunk"
+      compilers: "clang compile-time-diagnostics-trunk"
       enable_nightly: true
       force: true

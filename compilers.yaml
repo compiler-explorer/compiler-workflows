@@ -35,6 +35,7 @@ compilers:
     - { image: clang, name: clang_bb_p2996, args: bb-p2996-trunk, repos: ["https://github.com/bloomberg/clang-p2996/tree/p2996"] }
     - { image: clang, name: clang_expr_reflect, args: expr-reflect-trunk, repos: ["https://github.com/CppReflectionAD/clang-p4395/tree/p4395"] }
     - { image: clang, name: clang_chrisbazley, args: chrisbazley-trunk, repos: ["https://github.com/chrisbazley/llvm-project/tree/main"] }
+    - { image: clang, name: clang_compile_time_diagnostics, args: compile-time-diagnostics-trunk, install: clang compile-time-diagnostics-trunk, repos: ["https://github.com/mpusz/llvm-project/tree/feature/compile-time-diagnostics"] }
     - { image: clang, name: clang_cppx, args: cppx-trunk, repos: ["https://github.com/lock3/meta/tree/compiler-explorer"] }
     - { image: clang, name: clang_cppx_ext, args: cppx-ext-trunk, repos: ["https://github.com/lock3/cppx/tree/cppx"] }
     - { image: clang, name: clang_cppx_p2320, args: cppx-p2320-trunk, repos: ["https://github.com/lock3/meta/tree/paper/p2320"] }
@@ -52,7 +53,6 @@ compilers:
     - { image: clang, name: clang_p2561, args: p2561-trunk, repos: ["https://github.com/vasama/llvm/tree/P2561"] }
     - { image: clang, name: clang_p2998, args: p2998-trunk, repos: ["https://github.com/Bekenn/llvm-project/tree/p2998"] }
     - { image: clang, name: clang_p3068, args: p3068-trunk, repos: ["https://github.com/hanickadot/llvm-project/tree/P3068-constexpr-exceptions"] }
-    - { image: clang, name: clang_p3679, args: p3679-trunk, install: clang p3679-trunk, repos: ["https://github.com/mpusz/llvm-project/tree/feature/sfinae-constexpr-exceptions"] }
     - { image: clang, name: clang_p3039, args: p3039-trunk, repos: ["https://github.com/Imagix/llvm-project-p3039/tree/p3039experimental"] }
     - { image: clang, name: clang_p3309, args: p3309-trunk, repos: ["https://github.com/hanickadot/llvm-project/tree/P3309-constexpr-atomic-and-atomic-ref"] }
     - { image: clang, name: clang_p3367, args: p3367-trunk, repos: ["https://github.com/hanickadot/llvm-project/tree/P3367-constexpr-coroutines"] }
