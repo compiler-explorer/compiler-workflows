@@ -37,6 +37,7 @@ compilers:
     - { image: clang, name: clang_expr_reflect, args: expr-reflect-trunk, repos: ["https://github.com/CppReflectionAD/clang-p4395/tree/p4395"] }
     - { image: clang, name: clang_chrisbazley, args: chrisbazley-trunk, repos: ["https://github.com/chrisbazley/llvm-project/tree/main"] }
     - { image: clang, name: clang_coroutine_context, args: coroutine-context-trunk, install: clang coroutine-context-trunk, repos: ["https://github.com/mpusz/llvm-project/tree/feature/coroutine-context"] }
+    - { image: clang, name: clang_diagnostic_annotations, args: diagnostic-annotations-trunk, install: clang diagnostic-annotations-trunk, repos: ["https://github.com/mpusz/llvm-project/tree/feature/diagnostic-annotations"] }
     - { image: clang, name: clang_cppx, args: cppx-trunk, repos: ["https://github.com/lock3/meta/tree/compiler-explorer"] }
     - { image: clang, name: clang_cppx_ext, args: cppx-ext-trunk, repos: ["https://github.com/lock3/cppx/tree/cppx"] }
     - { image: clang, name: clang_cppx_p2320, args: cppx-p2320-trunk, repos: ["https://github.com/lock3/meta/tree/paper/p2320"] }
