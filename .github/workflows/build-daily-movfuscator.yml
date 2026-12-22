@@ -1,7 +1,7 @@
 ### DO NOT EDIT - created by a script ###
 name: movfuscator via misc trunk
 
-# Started by the infra admin node's `ce workflows nightly-builds`, only when the sources changed
+# Started by hand, or nightly by the infra admin node's `ce workflows nightly-builds`
 on:
   workflow_dispatch:
 

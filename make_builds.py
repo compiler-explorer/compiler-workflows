@@ -52,7 +52,7 @@ def make_yaml_doc(
     return f"""### DO NOT EDIT - created by a script ###
 name: {friendly_name}
 
-# Started by the infra admin node's `ce workflows nightly-builds`, only when the sources changed
+# Started by hand, or nightly by the infra admin node's `ce workflows nightly-builds`
 on:
   {workflow_dispatch_block}
 
