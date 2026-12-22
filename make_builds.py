@@ -9,9 +9,6 @@ import yaml
 
 import urllib.parse
 
-# Number of days without commits to consider a repo stale
-STALE_DAYS = 7
-
 SIZE_TO_LABELS = {
     "large": "[ 'self-hosted', 'ce', 'linux', 'x64', 'large' ]",
     "medium": "[ 'self-hosted', 'ce', 'linux', 'x64', 'medium' ]",
@@ -20,12 +17,12 @@ SIZE_TO_LABELS = {
 
 
 def make_yaml_doc(
-    friendly_name: str, image: str, name: str, command: str, args: str, repos: list[str],
+    friendly_name: str, image: str, name: str, command: str, args: str,
     size: str = "large", install: str | None = None,
 ) -> str:
     runs_on = SIZE_TO_LABELS[size]
     # If an install target is specified, manual dispatches get an on-by-default
-    # "install after build" input; scheduled builds are installed by the admin node
+    # "install after build" input; nightly builds are installed by the admin node
     workflow_dispatch_block = "workflow_dispatch:"
     build_outputs = ""
     build_id = ""
@@ -45,105 +42,18 @@ def make_yaml_doc(
         install_job = f"""
   install:
     needs: daily-build
-    if: ${{{{ github.event_name == 'workflow_dispatch' && inputs.install && needs.daily-build.outputs.status == 'OK' }}}}
+    if: ${{{{ inputs.install && needs.daily-build.outputs.status == 'OK' }}}}
     uses: ./.github/workflows/install-compilers.yml
     with:
       compilers: {json.dumps(install)}
       enable_nightly: true
       force: true
 """
-    # If repos are specified, add a check-activity job that runs first on a cheap runner
-    if repos:
-        repos_json = json.dumps(repos)
-        return f"""### DO NOT EDIT - created by a script ###
+    return f"""### DO NOT EDIT - created by a script ###
 name: {friendly_name}
 
+# Started by the infra admin node's `ce workflows nightly-builds`, only when the sources changed
 on:
-  schedule:
-    - cron: '0 0 * * *'
-  {workflow_dispatch_block}
-
-jobs:
-  check-activity:
-    runs-on: ubuntu-latest
-    outputs:
-      should_build: ${{{{ steps.check.outputs.should_build }}}}
-    steps:
-      - name: Check for recent commits
-        id: check
-        env:
-          GH_TOKEN: ${{{{ github.token }}}}
-        run: |
-          REPOS='{repos_json}'
-          STALE_DAYS={STALE_DAYS}
-
-          SINCE_DATE=$(date -d "${{STALE_DAYS}} days ago" --iso-8601=seconds)
-          echo "Checking for commits since ${{SINCE_DATE}} (${{STALE_DAYS}} days ago)"
-          HAS_RECENT=false
-
-          for repo in $(echo "$REPOS" | jq -r '.[]'); do
-            REPO_PATH=$(echo "$repo" | sed -E 's|https://github.com/([^/]+/[^/]+).*|\\1|')
-            BRANCH=$(echo "$repo" | sed -n -E 's|https://github.com/[^/]+/[^/]+/tree/(.+)|\\1|p')
-
-            if [ -n "$BRANCH" ]; then
-              echo "Checking $REPO_PATH (branch: $BRANCH) for recent commits..."
-              URL="https://api.github.com/repos/${{REPO_PATH}}/commits?sha=${{BRANCH}}&since=${{SINCE_DATE}}&per_page=1"
-            else
-              echo "Checking $REPO_PATH (default branch) for recent commits..."
-              URL="https://api.github.com/repos/${{REPO_PATH}}/commits?since=${{SINCE_DATE}}&per_page=1"
-            fi
-
-            # Authenticate to avoid the 60 req/hour anonymous limit (shared across runner IPs).
-            # On any API failure, build anyway rather than silently treating it as "no activity".
-            if ! COMMITS=$(curl -sf \\
-                -H "Authorization: Bearer ${{GH_TOKEN}}" \\
-                -H "X-GitHub-Api-Version: 2022-11-28" \\
-                "$URL"); then
-              echo "::warning::GitHub API request failed for $REPO_PATH; building to be safe"
-              HAS_RECENT=true
-              break
-            fi
-
-            if [ "$(echo "$COMMITS" | jq 'length')" -gt 0 ]; then
-              echo "Found recent commits in $repo"
-              HAS_RECENT=true
-              break
-            fi
-          done
-
-          if [ "$HAS_RECENT" = "true" ]; then
-            echo "should_build=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "No recent commits in any repo (within ${{STALE_DAYS}} days), skipping build"
-            echo "should_build=false" >> "$GITHUB_OUTPUT"
-          fi
-
-  daily-build:
-    needs: check-activity
-    if: ${{{{ needs.check-activity.outputs.should_build == 'true' }}}}
-    runs-on: {runs_on}{build_outputs}
-    steps:
-      - name: Start from a clean directory
-        run: sudo find "$GITHUB_WORKSPACE" -mindepth 1 -delete
-      - uses: actions/checkout@v7
-      - name: Run the build{build_id}
-        uses: ./.github/actions/daily-build
-        with:
-          image: {image}
-          name: {name}
-          command: {command}
-          args: {args}
-          AWS_ACCESS_KEY_ID: ${{{{ secrets.AWS_ACCESS_KEY_ID }}}}
-          AWS_SECRET_ACCESS_KEY: ${{{{ secrets.AWS_SECRET_ACCESS_KEY }}}}
-{install_job}"""
-    else:
-        # No repos specified - simple workflow without activity check
-        return f"""### DO NOT EDIT - created by a script ###
-name: {friendly_name}
-
-on:
-  schedule:
-    - cron: '0 0 * * *'
   {workflow_dispatch_block}
 
 jobs:
@@ -201,7 +111,6 @@ def main(yaml_file: TextIO, status_file: TextIO, output_dir: str):
         name = daily_compiler["name"]
         command = daily_compiler.get("command", "build.sh")
         args = daily_compiler.get("args", "trunk")
-        repos = daily_compiler.get("repos", [])
         size = daily_compiler.get("size", "large")
         install = daily_compiler.get("install")
         build_yml = f"build-daily-{name}.yml"
@@ -213,7 +122,6 @@ def main(yaml_file: TextIO, status_file: TextIO, output_dir: str):
                 name=name,
                 command=command,
                 args=args,
-                repos=repos,
                 size=size,
                 install=install,
             )

@@ -40,7 +40,7 @@ make install-pre-commit # Install pre-commit hooks
    - { image: <docker-image>, name: <unique-name>, args: <build-args> }
    # or with custom command:
    - { image: <docker-image>, name: <unique-name>, command: <script.sh>, args: <args> }
-   # with repo activity checking (skips build if no commits in last N days):
+   # with repos (the nightly run skips it while their heads are unchanged since the last build):
    - { image: <docker-image>, name: <unique-name>, args: <args>, repos: ["https://github.com/owner/repo"] }
    # with specific branch:
    - { image: <docker-image>, name: <unique-name>, args: <args>, repos: ["https://github.com/owner/repo/tree/branch-name"] }
@@ -50,14 +50,17 @@ make install-pre-commit # Install pre-commit hooks
 2. Run `make build-yamls` (or let pre-commit do it)
 3. Add the matching `type: nightly` installable in the infra repository's YAML; old dated builds are then pruned automatically by `ce_install prune-nightlies` (see infra's `docs/nightly_pruning.md`)
 
-### Repo Activity Checking
+### Nightly Builds and `repos`
 
-Compilers can specify a `repos` field with a list of GitHub repository URLs. If specified, a `check-activity` job runs first on `ubuntu-latest` to check for recent commits. The expensive `daily-build` job only runs if activity is found.
+The workflows have no `schedule:`: GitHub's scheduler fired them hours late. The infra admin node's crontab runs
+`ce workflows nightly-builds` at 00:15 UTC, which dispatches only the builds that need it. A build with a `repos` field
+is left out when every listed repo still has its head commit in the revision of the last build
+(`s3://compiler-explorer/opt/.buildrevs/<name>`), as the build would only report SKIPPED. Builds without `repos`
+always run. `ce workflows nightly-builds --dry-run` lists each build and why.
 
-- If ANY repo has recent commits, the build runs
-- If no `repos` field, builds always run (backwards compatible)
-- Branch can be specified in URL: `https://github.com/owner/repo/tree/branch-name`
-- Stale days can be adjusted via `STALE_DAYS` constant in `make_builds.py` (default: 7)
+- Branch can be specified in URL: `https://github.com/owner/repo/tree/branch-name`; without one, the default branch
+- List the repos whose commit ids the build revision records; a repo whose head never appears there builds every night
+- A manual dispatch always builds
 
 ### Build Process
 

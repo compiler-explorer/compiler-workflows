@@ -1,9 +1,8 @@
 ### DO NOT EDIT - created by a script ###
 name: clang via clang trunk
 
+# Started by the infra admin node's `ce workflows nightly-builds`, only when the sources changed
 on:
-  schedule:
-    - cron: '0 0 * * *'
   workflow_dispatch:
 
 jobs:

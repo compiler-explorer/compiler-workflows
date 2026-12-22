@@ -1,9 +1,8 @@
 ### DO NOT EDIT - created by a script ###
 name: sdcc via sdcc trunk
 
+# Started by the infra admin node's `ce workflows nightly-builds`, only when the sources changed
 on:
-  schedule:
-    - cron: '0 0 * * *'
   workflow_dispatch:
     inputs:
       install:
@@ -33,7 +32,7 @@ jobs:
 
   install:
     needs: daily-build
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.install && needs.daily-build.outputs.status == 'OK' }}
+    if: ${{ inputs.install && needs.daily-build.outputs.status == 'OK' }}
     uses: ./.github/workflows/install-compilers.yml
     with:
       compilers: "nightly/sdcc"
