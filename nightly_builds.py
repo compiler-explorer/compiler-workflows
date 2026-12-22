@@ -89,7 +89,12 @@ def dispatch(token: str, repo: str, build: DailyBuild) -> None:
         DISPATCH_URL.format(repo=repo, workflow=f"build-daily-{build.name}.yml"),
         data=json.dumps({"ref": "main", "inputs": inputs}).encode(),
         method="POST",
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json",
+            "User-Agent": "compiler-explorer nightly builds",
+        },
     )
     with urllib.request.urlopen(req, timeout=30):
         pass
