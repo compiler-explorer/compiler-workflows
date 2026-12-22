@@ -31,6 +31,7 @@ install-pre-commit: deps  ## Install pre-commit hooks
 test: deps  ## Runs tests
 	env AWS=echo GITHUB_OUTPUT=/dev/null ./pre-run.sh
 	env AWS=echo ./post-run.sh COMPILER STATUS OUTPUT_PATH 0
+	$(UV_BIN) run pytest -q
 
 .PHONY: build-yamls
 build-yamls: deps  ## Builds all the yaml build files

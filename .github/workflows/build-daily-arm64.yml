@@ -1,7 +1,7 @@
 ### DO NOT EDIT - created by a script ###
 name: arm64 via gcc-cross arm64 trunk
 
-# Started by hand, or nightly by the infra admin node's `ce workflows nightly-builds`
+# Started by hand, or nightly by nightly.yml when the sources changed
 on:
   workflow_dispatch:
 

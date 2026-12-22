@@ -52,11 +52,12 @@ make install-pre-commit # Install pre-commit hooks
 
 ### Nightly Builds and `repos`
 
-The workflows have no `schedule:`: GitHub's scheduler fired them hours late. The infra admin node's crontab runs
-`ce workflows nightly-builds` at 00:15 UTC, which dispatches only the builds that need it. A build with a `repos` field
-is left out when every listed repo still has its head commit in the revision of the last build
-(`s3://compiler-explorer/opt/.buildrevs/<name>`), as the build would only report SKIPPED. Builds without `repos`
-always run. `ce workflows nightly-builds --dry-run` lists each build and why.
+The workflows have no `schedule:`: GitHub's scheduler fired them hours late. The infra admin node's crontab dispatches
+`nightly.yml` at 00:15 UTC. It runs `nightly_builds.py`, which dispatches only the builds that need it and lists every
+build/skip decision in the run's summary. A build with a `repos` field is left out when every listed repo still has its
+head commit in the revision of the last build (`s3://compiler-explorer/opt/.buildrevs/<name>`), as the build would only
+report SKIPPED. Builds without `repos` always run. Dispatch `nightly.yml` with `dry_run`, or run
+`uv run python nightly_builds.py --dry-run`, to see the decisions without starting anything.
 
 - Branch can be specified in URL: `https://github.com/owner/repo/tree/branch-name`; without one, the default branch
 - List the repos whose commit ids the build revision records; a repo whose head never appears there builds every night
