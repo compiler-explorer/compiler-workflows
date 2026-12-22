@@ -1,7 +1,7 @@
 ### DO NOT EDIT - created by a script ###
 name: clang_cppx_ext via clang cppx-ext-trunk
 
-# Started by hand, or nightly by the infra admin node's `ce workflows nightly-builds`
+# Started by hand, or nightly by nightly.yml when the sources changed
 on:
   workflow_dispatch:
 

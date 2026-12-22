@@ -1,7 +1,7 @@
 ### DO NOT EDIT - created by a script ###
 name: clang_cppa_p4324 via clang cppa-contracts-p4324
 
-# Started by hand, or nightly by the infra admin node's `ce workflows nightly-builds`
+# Started by hand, or nightly by nightly.yml when the sources changed
 on:
   workflow_dispatch:
 

@@ -1,7 +1,7 @@
 ### DO NOT EDIT - created by a script ###
 name: gcc_lambda_p2034 via gcc contracts-lambda-p2034-trunk
 
-# Started by hand, or nightly by the infra admin node's `ce workflows nightly-builds`
+# Started by hand, or nightly by nightly.yml when the sources changed
 on:
   workflow_dispatch:
 

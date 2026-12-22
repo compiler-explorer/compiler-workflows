@@ -1,7 +1,7 @@
 ### DO NOT EDIT - created by a script ###
 name: edg_notadragon_contracts_p3850 via edg notadragon-contracts-p3850
 
-# Started by hand, or nightly by the infra admin node's `ce workflows nightly-builds`
+# Started by hand, or nightly by nightly.yml when the sources changed
 on:
   workflow_dispatch:
     inputs:
