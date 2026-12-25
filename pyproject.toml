@@ -5,7 +5,6 @@ description = "Compiler Explorer workflows and UI"
 requires-python = ">=3.12"
 dependencies = [
     "click>=8.0.3",
-    "boto3>=1.20.5",
     "PyYAML>=6.0",
 ]
 

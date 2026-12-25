@@ -1,5 +1,5 @@
 name: Daily build action
-description: "Builds a 'daily build' of Compiler Explorer's compilers"
+description: "Builds a 'daily build' of Compiler Explorer's compilers, from a clean checkout of this repository"
 inputs:
   image:
     description: "Docker image to build with"
@@ -28,10 +28,6 @@ outputs:
 runs:
   using: "composite"
   steps:
-    - name: Start from a clean directory
-      shell: bash
-      run: sudo find "$GITHUB_WORKSPACE" -mindepth 1 -delete
-    - uses: actions/checkout@v7
     - name: Get previous build version number, and start the run
       shell: bash
       id: previous

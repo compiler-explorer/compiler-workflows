@@ -3,7 +3,7 @@ run-name: Install ${{ inputs.compilers }}
 
 on:
   workflow_call:
-    inputs:
+    inputs: &inputs
       compilers:
         description: 'Compiler pattern to install (e.g., "clang hana-clang-trunk")'
         required: true
@@ -19,21 +19,7 @@ on:
         type: boolean
         default: false
   workflow_dispatch:
-    inputs:
-      compilers:
-        description: 'Compiler pattern to install (e.g., "clang hana-clang-trunk")'
-        required: true
-        type: string
-      enable_nightly:
-        description: 'Enable nightly builds'
-        required: false
-        type: boolean
-        default: false
-      force:
-        description: 'Force install even if would otherwise skip'
-        required: false
-        type: boolean
-        default: false
+    inputs: *inputs
 
 jobs:
   install:
