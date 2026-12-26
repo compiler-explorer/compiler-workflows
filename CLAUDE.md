@@ -9,7 +9,7 @@ This repository manages GitHub Actions workflows for building compilers used by 
 ## Key Commands
 
 ```bash
-make deps              # Install dependencies (Poetry + Python packages)
+make deps              # Install dependencies (uv + Python packages)
 make build-yamls       # Regenerate workflow YAML files from compilers.yaml
 make test              # Run tests
 make pre-commit        # Run all pre-commit hooks

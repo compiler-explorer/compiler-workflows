@@ -130,6 +130,3 @@ compilers:
     - { image: clad, name: clad-trunk-clang-21.1.0, args: trunk-clang-21.1.0, repos: ["https://github.com/vgvassilev/clad/tree/master"] , size: small}
     - { image: miri, name: miri, command: build.sh, args: nightly , size: medium}
     - { image: micropython, name: micropython, command: build.sh, args: preview, repos: ["https://github.com/micropython/micropython"] , size: small}
-
-  ad_hoc:
-    - { image: gcc, command: build.sh }
